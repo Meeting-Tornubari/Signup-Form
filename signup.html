@@ -1,0 +1,208 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css"/>
+  <script src ="js/jQuery.js"></script>
+ <script src ="bootstrap/js/bootstrap.js"></script>
+ <script src="js/api_users.js"></script>
+
+
+ <script>
+   function processSignup(){
+            const fname = document.getElementById('fname').value;
+            // window.alert(fname);
+
+            const form = document.getElementById('signupform');
+            const formdata = new FormData(form);
+            const data = Object.fromEntries(formdata.entries());
+            console.log(data);
+          }
+ 
+
+ </script>
+</head>
+
+<body>
+
+    <div class ="container">
+        <div class ="row bg-secondary text-white">  <p> Environmental Incident Management System</p>  </div>
+
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"> EMIS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About Us</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="incidence_form.html">Incidence</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="report.html">Report</a>
+        </li>
+         <li class="nav-item">
+          <a class="nav-link" href="contact us">Contact Us</a>
+         <li class="nav-item">
+          <a class="nav-link" href="signin.html">Signin</a>
+        <li class="nav-item">
+          <a class="nav-link" href="signup.html">Signup</a>
+        </li>
+        
+
+    
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+        <button class="btn btn-outline-success" type="submit">Dashboard</button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+  <!--slider ends here category begis here-->
+      <div class="row" >
+        <div class="col">
+          <h3><button>User Sign up</button></h3>
+             </div>
+      </div>
+
+  <form onsubmit="createUsers(event)" method ="post" id="signupform">
+      <div class="row  bg-success text-black">
+        <div class ="col">
+          <label class ="form-label">Firstname</label>
+            <input type ="text" class="form-control" name ="fname" id ="fname" placeholder="Fname"/>
+        </div>
+
+        <div class ="col">
+          <label class = "form-label">Lastname</label>
+            <input type ="text" class="form-control" name ="lname" id ="iname" placeholder="lname"/>
+        </div>
+
+        <div class ="col">
+          <label class = "form-label">Othername </label>
+            <input type="text" class="form-control" name ="oname" placeholder="oname"/>
+        </div>
+
+        <div class ="col">
+          <label class = "form-label">Email </label>
+            <input class ="form-control" type="text" placeholder="Enter your email"/>
+        </div>
+
+      
+      
+  
+     <div class ="row">
+
+       <div class ="col">
+          <label class = "form-label">Phone Number </label>
+           <input class ="form-control" type="text" placeholder="Enter your phone number"/>
+        </div>
+
+        
+    
+
+         <div class ="col">
+          <label class = "form-label">Address </label>
+            <input class ="form-control" type="address" placeholder="Enter your address"/>
+        </div>
+
+        
+    </br>
+        <div class ="col">
+          <label class = "form-label">Date of Birth </label>
+              <input class ="form-control" type ="date"/>
+        </div>
+
+    </br>
+     </div>
+
+    <br/>
+     
+       <div class ="row"> 
+         <div class ="col">
+          <label class="form-label"> Gender </label><br/>
+          <label name = "Gender"> Male </label>  
+          <input type ="radio" name ="Gender"/>
+           
+          <label name = "Gender"> Female</label>  
+          <input type ="radio" name ="Gender"/>    
+         </div>
+ 
+
+          <div class ="col">
+          <label class = "form-label">LGA</label>
+           <select name ="LGA" id ="LGA" class ="form-select">
+            <option valve> ~Select~</option>
+            <option value> Gokana </option>
+             <option value> Khana </option>
+              <option value> Obio/Akpor </option>
+               <option value> Opobo/Nkoro  </option>
+                <option value> Ogu/Bolo </option>
+                 <option value> Omuma </option>
+                  <option value> Okirika </option>
+
+            </select>
+         
+        </div>
+
+         <div class ="col">
+          <label class = "form-label">State of Origin</label>
+           <select  name ="State" id ="State" class ="form-select">
+            <option value> ~Select~ </option>
+            <option value> Abia</option>
+             <option value> Adamawa </option>
+              <option value> Akwa Ibom </option>
+               <option value> Anambra </option>
+                <option value> Bauchi </option>
+                 <option value> Bayelsa </option>
+                  <option value> Rivers </option>
+
+           </select>
+        </div>
+
+
+        <div class ="row">
+
+           <div class ="col">
+          <label class = "form-label">Create Password </label>
+            <input class ="form-control" type="text" placeholder="Enter your Password" id ="Password"/>
+        </div>
+
+        <div class ="col">
+          <label class = "form-label">Reconfirm Password </label>
+            <input class ="form-control" type="text" placeholder="Reconfirm Password" id ="Password"/><br/>
+         </div>
+
+        </div>
+        
+        <button type="submit"  class ="btn btn-secondary">Submit</button>
+
+        
+
+         
+      
+      </form>
+    </div>
+
+
+ 
+
+
+      
+      
+
+
+
+
+ </body>
+ </html>
